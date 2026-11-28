@@ -1,11 +1,16 @@
+import { Link, NavLink } from 'react-router-dom'
+
 function Header({ nome }) {
   return (
     <header className="header">
-      <span className="logo">{nome}</span>
+      <Link to="/" className="logo">
+        {nome}
+      </Link>
+      {/* NavLink troca de página sem recarregar e marca o link ativo */}
       <nav>
-        <a href="#sobre">Sobre</a>
-        <a href="#habilidades">Habilidades</a>
-        <a href="#projetos">Projetos</a>
+        <NavLink to="/">Início</NavLink>
+        <NavLink to="/projetos">Projetos</NavLink>
+        <NavLink to="/contato">Contato</NavLink>
       </nav>
     </header>
   )
